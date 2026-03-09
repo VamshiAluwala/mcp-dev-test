@@ -1,0 +1,18 @@
+# Local environment
+.env
+
+# Python cache/artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+venv-okta-mcp/
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/

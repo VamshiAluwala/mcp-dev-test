@@ -1,0 +1,6 @@
+fastmcp>=3.0
+langchain
+langchain-openai
+tavily-python
+python-dotenv
+httpx
