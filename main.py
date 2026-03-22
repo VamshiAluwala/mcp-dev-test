@@ -1,4 +1,14 @@
-"""Secure FastMCP server with Okta OAuth and scoped tools."""
+"""
+main.py
+-------
+This module sets up a secure FastMCP server using Okta OAuth for authentication and scoped tools access.
+
+This includes:
+- Environment loading with dotenv
+- Configuration loading
+- Tool setup with FastMCP and scoped authorization
+- Definition of several example tools (add, subtract, web search, etc.)
+"""
 
 from __future__ import annotations
 
