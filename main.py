@@ -18,11 +18,7 @@ from tools.search_tool import search_web
 load_dotenv()
 settings = load_settings()
 
-auth_verifier = create_okta_verifier(settings)
-scope_guard = require_scopes(*settings.required_scopes)
-add_auth = [scope_guard]
-if settings.require_verified_email_for_add:
-    add_auth.append(require_verified_email)
+add_auth = []
 
 mcp = FastMCP(
     name="Secure Okta MCP Server",
@@ -64,6 +60,13 @@ def whoami() -> dict | str:
     }
 
 
+if __name__ == "__main__":
+    mcp.run(
+        transport="http",
+        host=settings.host,
+        port=settings.port,
+        path=settings.path,
+    )
 if __name__ == "__main__":
     mcp.run(
         transport="http",
