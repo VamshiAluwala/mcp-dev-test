@@ -3,6 +3,14 @@
 Production-style FastMCP v3 server secured with Okta OAuth/OIDC.  
 It verifies JWT access tokens via Okta JWKS, enforces scopes, applies custom authorization checks, and exposes tools for math, web search, and content generation.
 
+## Usage
+
+Authentication and authorization are managed through Okta's OAuth 2.0 and OpenID Connect (OIDC) mechanisms. This means no traditional login page setup is needed; instead, clients must handle authentication flow with the Okta Authorization Server before accessing the Secure FastMCP server.
+
+After obtaining the OAuth access token, the server verifies the token, checks for necessary scopes, and applies additional authorization checks such as verifying the user's email address for certain tools.
+
+Ensure your client application properly manages token acquisition and storage to integrate seamlessly with this server.
+
 ## Architecture
 
 ```text
