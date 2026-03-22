@@ -47,8 +47,6 @@ secure-mcp-okta/
 |- .env
 |- README.md
 |- auth/
-|  |- __init__.py
-|  |- okta_verifier.py
 |  |- auth_checks.py
 |- tools/
 |  |- __init__.py
