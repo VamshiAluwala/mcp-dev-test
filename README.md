@@ -57,6 +57,7 @@ secure-mcp-okta/
 ## Features Implemented
 
 - Okta OAuth/OIDC JWT verification with JWKS
+- OAuth-based login functionality
 - Scope-based authorization
 - Extra auth check for verified email on sensitive tool
 - Identity extraction via `whoami` tool
