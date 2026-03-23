@@ -4,3 +4,4 @@ langchain-openai
 tavily-python
 python-dotenv
 httpx
+beautifulsoup4
