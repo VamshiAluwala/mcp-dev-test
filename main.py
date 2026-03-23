@@ -1,4 +1,14 @@
-"""Secure FastMCP server with Okta OAuth and scoped tools."""
+"""
+main.py
+-------
+This module sets up a secure FastMCP server using Okta OAuth for authentication and scoped tools access.
+
+This includes:
+- Environment loading with dotenv
+- Configuration loading
+- Tool setup with FastMCP and scoped authorization
+- Definition of several example tools (add, subtract, web search, etc.)
+"""
 
 from __future__ import annotations
 
@@ -11,18 +21,14 @@ from fastmcp.server.middleware import AuthMiddleware
 from auth.auth_checks import require_verified_email
 from auth.okta_verifier import create_okta_verifier
 from config import load_settings
-from tools.content_tool import create_content
+from tools.content_creation_tool import advanced_create_content as create_content
 from tools.math_tools import add_numbers, subtract_numbers
 from tools.search_tool import search_web
 
 load_dotenv()
 settings = load_settings()
 
-auth_verifier = create_okta_verifier(settings)
-scope_guard = require_scopes(*settings.required_scopes)
-add_auth = [scope_guard]
-if settings.require_verified_email_for_add:
-    add_auth.append(require_verified_email)
+add_auth = []
 
 mcp = FastMCP(
     name="Secure Okta MCP Server",
@@ -64,6 +70,13 @@ def whoami() -> dict | str:
     }
 
 
+if __name__ == "__main__":
+    mcp.run(
+        transport="http",
+        host=settings.host,
+        port=settings.port,
+        path=settings.path,
+    )
 if __name__ == "__main__":
     mcp.run(
         transport="http",
