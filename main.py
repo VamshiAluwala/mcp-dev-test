@@ -21,7 +21,7 @@ from fastmcp.server.middleware import AuthMiddleware
 from auth.auth_checks import require_verified_email
 from auth.okta_verifier import create_okta_verifier
 from config import load_settings
-from tools.content_tool import create_content
+from tools.content_creation_tool import advanced_create_content as create_content
 from tools.math_tools import add_numbers, subtract_numbers
 from tools.search_tool import search_web
 
